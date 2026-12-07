@@ -136,6 +136,7 @@ async function build() {
     const hit = new THREE.Mesh(new THREE.SphereGeometry(2, 8, 6), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 4.2; hit.userData.site = s; g.add(hit);
     s.g = g; s.head = head; s.ring = ring; s.x = x; s.z = z; pins.push(s); pinTargets.push(hit);
     s.lbl = L.add([x, PFO_H + 6.4, z], s.nom, { cls: "pin", onClick: () => openSite(s) });
+    s.lblY = 6.4;
   }
 }
 
@@ -211,7 +212,11 @@ home();
 if (isMobile) { const [p, t] = HOME(); camera.position.set(...p); controls.target.set(...t); }
 const clock = new THREE.Clock();
 function anim(t) {
-  for (const p of pins) { const k = (t * .6 + p.x * .01) % 1; p.ring.scale.setScalar(1 + k * 2.6); p.ring.material.opacity = .8 * (1 - k); }
+  for (const p of pins) {
+    const k = (t * .6 + p.x * .01) % 1; p.ring.scale.setScalar(1 + k * 2.6); p.ring.material.opacity = .8 * (1 - k);
+    const sc = THREE.MathUtils.clamp(camera.position.distanceTo(p.g.position) / 170, .14, 1); p.g.scale.setScalar(sc);
+    if (p.lbl.pos) p.lbl.pos.y = PFO_H + .25 + 6.1 * sc;
+  }
 }
 function frame() {
   controls.update(clock.getDelta()); anim(clock.elapsedTime); L.update(); renderer.render(scene, camera);
