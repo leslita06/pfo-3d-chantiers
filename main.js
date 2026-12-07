@@ -177,7 +177,7 @@ function openSite(s, noFly) {
   <p class="note">Source : ${s.src ? s.src + ", 6 novembre 2019" : "pfoafrica.com, page du projet"}.${s.img ? " Photo : PFO Africa." : ""}</p>`;
   bind();
   if (!noFly) {
-    const d = ["pont", "esplanade", "akouedo", "la-me"].includes(s.id) ? (s.id === "la-me" ? 30 : 16) : 44;
+    const d = ["pont", "esplanade", "akouedo", "la-me"].includes(s.id) ? (s.id === "la-me" ? 46 : 38) : 52;
     fly(camera, controls, [s.x + d * .25, PFO_H + d * .85, s.z + d * .8], [s.x, PFO_H + 2, s.z - 1], 1400);
   }
 }
@@ -214,7 +214,7 @@ const clock = new THREE.Clock();
 function anim(t) {
   for (const p of pins) {
     const k = (t * .6 + p.x * .01) % 1; p.ring.scale.setScalar(1 + k * 2.6); p.ring.material.opacity = .8 * (1 - k);
-    const sc = THREE.MathUtils.clamp(camera.position.distanceTo(p.g.position) / 170, .14, 1); p.g.scale.setScalar(sc);
+    const sc = THREE.MathUtils.clamp(camera.position.distanceTo(p.g.position) / 170, .3, 1); p.g.scale.setScalar(sc);
     if (p.lbl.pos) p.lbl.pos.y = PFO_H + .25 + 6.1 * sc;
   }
 }
